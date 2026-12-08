@@ -1,5 +1,9 @@
 #+TITLE: pageplot
 
+*Archived.* pageplot is now part of [[https://git.riq.net.br/org-easy-book.git][org-easy-book]]: every new book gets it
+as =src/pageplot.py=, which also sets the plots' fonts from the book's
+=#+BOOK_= keywords. This repository is no longer updated.
+
 Matplotlib figures sized for the printed page.
 
 A book shows every figure at the same width on the page. Two things then
