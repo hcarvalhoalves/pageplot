@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pageplot"
+version = "0.1.0"
+description = "Matplotlib figures sized for the printed page: fixed content width, plot text at the caption size"
+readme = {file = "README.org", content-type = "text/plain"}
+license = "MIT"
+requires-python = ">=3.9"
+dependencies = ["matplotlib>=3.7", "pillow"]
+
+[project.optional-dependencies]
+fonts = ["fonttools"]   # register_collection()

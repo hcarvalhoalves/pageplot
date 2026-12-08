@@ -1,0 +1,59 @@
+#+TITLE: pageplot
+
+Matplotlib figures sized for the printed page.
+
+A book shows every figure at the same width on the page. Two things then
+decide whether the plots look right next to the text:
+
+- *The same text size in every plot.* A figure is scaled to the page width,
+  so its text is scaled too. Only if every saved figure's content has the
+  same physical width does its text print at the same size. =save()= rescales
+  each figure (not its fonts) until its cropped content is =CONTENT_WIDTH=
+  (9 inches) wide.
+- *Plot text at the size of the captions.* =font_size()= gives the base font
+  size that prints at the caption size once the figure is scaled to the page:
+
+  #+begin_example
+  font size = caption size × sans scale / (figure width on page / content width)
+            = 9pt × 0.9075 / (150mm / 9in) = 12.45pt
+  #+end_example
+
+  The sans scale is the one LaTeX applies to the sans face, if any (fontspec's
+  =Scale=MatchLowercase=; the factor is in the log:
+  =grep 'scale =' build/<name>.log=). Recompute it when any of these change.
+
+It also registers font files with their weights taken from the file names,
+for fonts whose own weight classes matplotlib can't tell apart (some give
+every weight a class around 700). It works with any font: the family is a
+parameter, and fonts already installed need no registering.
+
+* Use
+
+#+begin_src python
+from glob import glob
+from pageplot import setup, register_fonts, font_size, new_figure, save
+
+register_fonts(glob('fonts/MySans-*.otf'))    # optional: fonts not installed
+setup(font_size=font_size(caption_pt=9, sans_scale=0.9, page_width_mm=150),
+      family=['My Sans', 'Helvetica', 'Arial', 'sans-serif'])
+
+fig, ax = new_figure(figsize=(8, 5))
+ax.plot([0, 1, 2], [0, 1, 4])
+save(fig, 'plot.webp')                 # 9in of content at 250 DPI
+save(fig2, 'small.webp', width=6.3)    # same text size; show it at 70% width
+#+end_src
+
+In an Org code block with =:results file=, =save()= returns the file name,
+which becomes the block's result.
+
+* Install
+
+#+begin_src sh
+pip install git+https://git.riq.net.br/pageplot.git
+#+end_src
+
+* Check
+
+#+begin_src sh
+python test_pageplot.py [font files...]
+#+end_src
